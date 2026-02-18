@@ -495,8 +495,18 @@ def add_vfx_marker(ev):
 
     # Get current timecode and frame rate
     current_timecode = timeline.GetCurrentTimecode()
-    frame_rate = float(timeline.GetSetting("frameRate") or 24)  # Default 24 fps
-    is_drop_frame = timeline.GetSetting("timecodeDropFrame") == "DropFrame"  # Check for drop-frame
+    fps_str = timeline.GetSetting("timelineFrameRate")
+    if not fps_str:
+        fps_str = project.GetSetting("timelineFrameRate")
+    if fps_str and "/" in str(fps_str):
+        try:
+            from fractions import Fraction
+            frame_rate = float(Fraction(fps_str))
+        except (ValueError, ZeroDivisionError):
+            frame_rate = 24.0
+    else:
+        frame_rate = float(fps_str or 24)
+    is_drop_frame = timeline.GetSetting("timecodeDropFrame") == "DropFrame"   # Check for drop-frame
 
     # Create SMPTE instance for conversions
     smpte = SMPTE()
