@@ -2,7 +2,7 @@
 
 > Part of [PostFlows](https://github.com/postflows) toolkit for DaVinci Resolve
 
-Add VFX markers with Netflix-style naming (template + 4-digit shot number) and sequential/intermediate/renumber modes.
+Add VFX markers with Netflix-style naming (template + 4-digit shot number) and sequential/intermediate/renumber modes. **Lua** script (canonical version).
 
 ## What it does
 
@@ -11,14 +11,16 @@ Adds markers at playhead with configurable template (e.g. showID_episode_scene_)
 ## Requirements
 
 - DaVinci Resolve Studio 19.1+ recommended
-- Open timeline
+- Open project and timeline
 
 ## Installation
 
-Copy the script to:
+Copy the **`vfx-marker-tool.lua`** file to:
 
 - **macOS:** `~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/`
 - **Windows:** `C:\ProgramData\Blackmagic Design\DaVinci Resolve\Fusion\Scripts\`
+
+Run from **Workspace → Scripts** in Resolve (or from the Fusion page Scripts menu).
 
 ## Usage
 
