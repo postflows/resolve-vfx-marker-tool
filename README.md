@@ -10,7 +10,7 @@ Adds markers at playhead with configurable template (e.g. showID_episode_scene_)
 
 ## Requirements
 
-- DaVinci Resolve Studio 19.1+ recommended
+- DaVinci Resolve 20+ (Studio Version)
 - Open project and timeline
 
 ## Installation
